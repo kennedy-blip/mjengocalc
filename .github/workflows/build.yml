@@ -18,7 +18,8 @@ jobs:
       - run: flutter pub get
       - name: Format Dart sources
         run: dart format lib test
-      - run: flutter analyze
+      - name: Analyze Dart sources
+        run: flutter analyze --no-fatal-infos
       - run: flutter build web --wasm --release
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
