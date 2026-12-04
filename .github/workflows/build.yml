@@ -1,0 +1,33 @@
+name: MjengoCalc Flutter Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test || true
+      - run: flutter analyze
+      - run: flutter build web --wasm --release
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mjengocalc-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Publish latest APK
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes || true
+          gh release create latest build/app/outputs/flutter-apk/app-release.apk --title "MjengoCalc latest APK" --notes "Latest main build." --prerelease || gh release upload latest build/app/outputs/flutter-apk/app-release.apk --clobber
