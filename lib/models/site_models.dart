@@ -7,7 +7,7 @@ class Delivery {
 class WorkerEntry {
  WorkerEntry({required this.name,required this.role,required this.days,required this.rate,required this.paid,required this.method,required this.date});
  final String name,role,method,date; final double days,rate,paid;
- double get earned=>days*rate; double get balance=>(earned-paid).clamp(0,double.infinity);
+ double get earned=>days*rate; double get balance=>(earned-paid).clamp(0,double.infinity).toDouble();
  String get status=>paid==0?'Due':balance>0?'Partial':'Paid';
  Map<String,dynamic> toJson()=>{'name':name,'role':role,'days':days,'rate':rate,'paid':paid,'method':method,'date':date};
  factory WorkerEntry.fromJson(Map<String,dynamic> j)=>WorkerEntry(name:j['name'],role:j['role'],days:(j['days'] as num).toDouble(),rate:(j['rate'] as num).toDouble(),paid:(j['paid'] as num).toDouble(),method:j['method'],date:j['date']);
