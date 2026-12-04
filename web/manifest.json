@@ -1,0 +1,9 @@
+{
+  "name": "MjengoCalc",
+  "short_name": "MjengoCalc",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#14251f",
+  "theme_color": "#14251f",
+  "description": "Construction quantity and site management tools."
+}
