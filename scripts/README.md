@@ -1,0 +1,1 @@
+Web deployment: Vercel invokes build_web.sh and serves build/web. Android builds are produced by GitHub Actions. For local development run flutter pub get && flutter run. For a local release run flutter build apk --release. SharedPreferences stores records locally on each device/browser; it does not synchronize devices.
