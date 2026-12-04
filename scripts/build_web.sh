@@ -7,3 +7,10 @@ fi
 flutter config --enable-web
 flutter pub get
 flutter build web --wasm --release
+mkdir -p build/web/downloads
+if curl --fail --location --silent --show-error https://github.com/kennedy-blip/mjengocalc/releases/latest/download/mjengocalc.apk --output build/web/downloads/mjengocalc.apk; then
+  echo 'Bundled latest Android APK.'
+else
+  echo 'No published APK release yet; the in-app download link will be available after the first successful Android workflow.'
+  rm -f build/web/downloads/mjengocalc.apk
+fi
