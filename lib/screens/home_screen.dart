@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/site_models.dart';
 import '../qs/mix_engine.dart';
 import '../storage/site_store.dart';
@@ -26,5 +27,5 @@ class _HomeScreenState extends State<HomeScreen>{
  Future<void> _addDelivery()async{final n=double.tryParse(qty.text);if(n==null||n<=0||supplier.text.trim().isEmpty){_error('Enter valid quantity and supplier');return;}final unit=item=='Cement'?'bags':item.contains('rebar')?'lengths':['Timber','Mabati','Quarry stones'].contains(item)?'pieces':'tonnes';widget.store.deliveries.add(Delivery(item:item,quantity:n,unit:unit,supplier:supplier.text.trim(),note:dn.text.trim(),phase:phase.text.trim(),date:DateTime.now().toString().substring(0,16)));await widget.store.save();setState((){qty.clear();supplier.clear();dn.clear();});}
  Future<void> _addWorker()async{final d=double.tryParse(days.text),r=double.tryParse(rate.text),p=double.tryParse(paid.text);if(worker.text.trim().isEmpty||d==null||r==null||p==null||d<=0||r<0||p<0||p>d*r){_error('Check name, days, rate and paid amount');return;}widget.store.workers.add(WorkerEntry(name:worker.text.trim(),role:crewRole,days:d,rate:r,paid:p,method:method,date:DateTime.now().toString().substring(0,10)));await widget.store.save();setState(()=>worker.clear());}
  void _error(String s)=>ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(s)));
- void _download(BuildContext context){final uri=kIsWeb?Uri.base.resolve('/downloads/mjengocalc.apk'):Uri.parse('https://github.com/kennedy-blip/mjengocalc/releases/latest/download/mjengocalc.apk');ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('APK release: $uri')));}
+ Future<void> _download(BuildContext context) async {final uri=kIsWeb?Uri.base.resolve('/downloads/mjengocalc.apk'):Uri.parse('https://github.com/kennedy-blip/mjengocalc/releases/latest/download/mjengocalc.apk');final ok=await launchUrl(uri,mode:LaunchMode.externalApplication);if(!ok&&context.mounted){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('APK download is not published yet. Check the latest successful GitHub Actions build.')));}}
 }
