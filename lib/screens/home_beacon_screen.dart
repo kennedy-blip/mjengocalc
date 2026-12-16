@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/home_beacon_service.dart';
 
@@ -14,6 +15,7 @@ class _HomeBeaconScreenState extends State<HomeBeaconScreen> {
   String _category = 'idea';
   bool _loading = true;
   bool _sending = false;
+  Timer? _refreshTimer;
   String? _error;
   List<Map<String, dynamic>> _feed = [];
   Map<String, dynamic> _config = {};
@@ -25,10 +27,12 @@ class _HomeBeaconScreenState extends State<HomeBeaconScreen> {
   void initState() {
     super.initState();
     _refresh();
+    _refreshTimer = Timer.periodic(const Duration(minutes: 5), (_) => _refresh());
   }
 
   @override
   void dispose() {
+    _refreshTimer?.cancel();
     _sender.dispose();
     _message.dispose();
     _service.dispose();
